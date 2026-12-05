@@ -45,7 +45,8 @@
 ## 7. Streamlit UI
 
 - [x] 7.1 Implement the Streamlit app: a persistent synthetic-data notice, chat input, session-state history, a spinner during requests, citations in expanders (chunk ID + title → section + text), refusals in warning style, and a readable error when the API is unreachable; verify a Streamlit `AppTest` test with a mocked `httpx` covers the answer, refusal and API-down cases
-- [ ] 7.2 Run `make up` after `make ingest` and manually confirm in the browser that an in-scope question shows a cited answer and an out-of-scope question shows a refusal; record the result in the task notes
+- [x] 7.2 Run `make up` after `make ingest` and manually confirm in the browser that an in-scope question shows a cited answer and an out-of-scope question shows a refusal; record the result in the task notes
+  - Note (2026-12-05): with `make up` running, the user confirmed in the browser that "What is the overdraft fee?" shows a cited answer and "What is the capital of France?" shows a refusal.
 
 ## 8. Evaluation
 
@@ -59,7 +60,8 @@
 
 - [x] 9.1 Write the `README.md`: overview, synthetic-data disclaimer, Mermaid architecture diagram, prerequisites and env vars, the three run commands (`make install`, `make ingest`, `make up`), the eval results table copied from `summary.md` with the run timestamp, testing commands, and the repository layout; verify the Mermaid diagram renders on GitHub and that the three commands work as written from a fresh clone
 - [x] 9.2 Update `CLAUDE.md` with the real build, test, single-test (`uv run pytest tests/path::test_name`), lint, ingest, run and eval commands, plus a short architecture summary; verify every command listed runs successfully
-- [ ] 9.3 Final integration check: from a clean clone, run `make install && make ingest && make up`, ask one question through both the UI and `curl` against `/ask`, then run `make test`, `make lint` and `pytest -m integration`; verify all pass
+- [x] 9.3 Final integration check: from a clean clone, run `make install && make ingest && make up`, ask one question through both the UI and `curl` against `/ask`, then run `make test`, `make lint` and `pytest -m integration`; verify all pass
+  - Note (2026-12-05): fresh clone of commit `8f00ff2`: `make install`, `make ingest` (75 chunks) and `make up` succeeded; `curl /ask` gave a cited answer and a structured refusal; the user confirmed both questions in the UI; `make test` (81), `make lint` and `pytest -m integration` (31) passed. The user saw one LangSmith error trace: a Chroma `NotFoundError` from re-running `make ingest` under a running API during 9.2 verification, which now returns 503 and is documented.
 
 ## Workflow follow-up
 
