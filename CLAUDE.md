@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-PolicyPilot is a RAG agent that answers banking-policy questions only from a synthetic policy corpus, cites the chunk IDs it used, refuses out-of-scope questions, and measures its own faithfulness. It was built from the OpenSpec change `openspec/changes/build-policypilot-rag-agent/` (proposal, design, tasks and seven capability specs); check those specs before changing behavior.
+PolicyPilot is a RAG agent that answers banking-policy questions only from a synthetic policy corpus, cites the chunk IDs it used, refuses out-of-scope questions, and measures its own faithfulness. The source-of-truth requirements are the seven capability specs in `openspec/specs/`; check them before changing behavior. The change that built the system, with its design rationale and task notes, is archived at `openspec/changes/archive/2026-12-04-build-policypilot-rag-agent/`.
 
 ## Commands
 
